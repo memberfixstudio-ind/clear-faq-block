@@ -26,13 +26,14 @@ const DESIGNS = [
 /**
  * Turn pasted text into questions and answers.
  * Blocks are separated by a blank line: the first line is the question, the rest is the answer.
- * "Q:" and "A:" prefixes are removed if present.
+ * "Q:" and "A:" prefixes are removed if present. A dot, bracket or dash only counts as a
+ * prefix when a space follows, so questions like "A-Z of shipping" or "A.I. tools" stay intact.
  *
  * @param {string} text Pasted text.
  * @return {Array<{question: string, answer: string}>} Parsed items.
  */
 export function parsePasted( text ) {
-	const clean = ( line ) => line.replace( /^\s*(q|a|question|answer)\s*[:.)-]\s*/i, '' ).trim();
+	const clean = ( line ) => line.replace( /^\s*(?:q|a|question|answer)\s*(?::\s*|[.)-]\s+)/i, '' ).trim();
 	const escape = ( s ) =>
 		s.replace( /&/g, '&amp;' ).replace( /</g, '&lt;' ).replace( />/g, '&gt;' );
 
