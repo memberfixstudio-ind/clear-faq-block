@@ -44,9 +44,12 @@ add_action( 'init', 'clear_faq_block_register' );
 function clear_faq_block_schema_items( $add = null ) {
 	static $items = array();
 	if ( is_array( $add ) ) {
-		$items = array_merge( $items, $add );
+		// Keyed by content so a block rendered twice (excerpts, feeds, a repeated pattern) is listed once.
+		foreach ( $add as $entry ) {
+			$items[ md5( wp_json_encode( $entry ) ) ] = $entry;
+		}
 	}
-	return $items;
+	return array_values( $items );
 }
 
 /**
