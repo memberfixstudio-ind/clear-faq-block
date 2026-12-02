@@ -183,3 +183,20 @@
 		transition: none !important;
 	}
 }
+
+// Windows High Contrast: backgrounds are overridden, so draw the plus/minus with system colours.
+@media (forced-colors: active) {
+	.wp-block-clear-faq-faq .cfaq-icon {
+		border: 1px solid CanvasText;
+
+		&::before,
+		&::after {
+			forced-color-adjust: none;
+			background: CanvasText;
+		}
+	}
+
+	.wp-block-clear-faq-faq .cfaq-question:focus-visible {
+		outline-color: Highlight;
+	}
+}

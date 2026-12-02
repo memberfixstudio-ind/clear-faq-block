@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Keep the plus/minus icon visible in Windows High Contrast (forced colours) mode, where background colours are overridden and the icon used to disappear.
 - List each question once in the FAQ schema when the same FAQ is rendered more than once in a request (for example by an excerpt or feed that runs the content filters again), instead of printing duplicate entries.
 - Fix *Paste a list* stripping real text from the start of a line: a question such as "A-Z of shipping" or "A.I. tools" lost its first letters because they looked like an "A:" prefix. Dot, bracket and dash prefixes now need a following space; "Q:" and "A:" work as before.
 - Load the plugin text domain and register script translations, so the editor UI (buttons, labels, placeholders) can be translated, not just the PHP strings.
