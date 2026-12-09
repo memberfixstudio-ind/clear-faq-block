@@ -108,7 +108,11 @@ export default function Edit( { attributes, setAttributes } ) {
 						label={ __( 'Design', 'clear-faq-block' ) }
 						__nextHasNoMarginBottom
 					>
-						<div className="cfaq-design-picker" role="radiogroup">
+						<div
+							className="cfaq-design-picker"
+							role="radiogroup"
+							aria-label={ __( 'Design', 'clear-faq-block' ) }
+						>
 							{ DESIGNS.map( ( option ) => (
 								<button
 									key={ option.value }
