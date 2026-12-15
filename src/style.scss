@@ -200,3 +200,21 @@
 		outline-color: Highlight;
 	}
 }
+
+// Printing: show every answer, since a closed <details> would otherwise print as just the questions.
+@media print {
+	.wp-block-clear-faq-faq {
+		.cfaq-item::details-content {
+			content-visibility: visible;
+			height: auto;
+		}
+
+		.cfaq-icon {
+			display: none;
+		}
+
+		.cfaq-item {
+			break-inside: avoid;
+		}
+	}
+}

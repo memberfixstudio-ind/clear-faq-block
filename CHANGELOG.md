@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Print every answer, including the ones that are closed on screen, and hide the plus/minus icon, so a printed or saved-as-PDF FAQ is complete.
 - Give the design picker in the block settings an accessible name, so screen readers announce "Design" when they reach the Cards / Lines / Minimal options.
 - Keep the plus/minus icon visible in Windows High Contrast (forced colours) mode, where background colours are overridden and the icon used to disappear.
 - List each question once in the FAQ schema when the same FAQ is rendered more than once in a request (for example by an excerpt or feed that runs the content filters again), instead of printing duplicate entries.
