@@ -29,6 +29,8 @@ Filter the schema before it is printed, or return an empty array to skip it:
 
 `add_filter( 'clear_faq_block_schema', function ( $schema ) { return $schema; } );`
 
+Answers in the schema keep only links, line breaks and bold/italic. Use the `clear_faq_block_schema_allowed_html` filter (a `wp_kses()` allowed-HTML array) to keep more tags.
+
 Source code and build instructions: https://github.com/memberfixstudio-ind/clear-faq-block
 
 == Installation ==

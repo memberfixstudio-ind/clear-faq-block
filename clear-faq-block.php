@@ -79,9 +79,19 @@ function clear_faq_block_render( $content, $block ) {
 	$schema_on = ! isset( $attrs['schema'] ) || $attrs['schema'];
 	if ( $schema_on && ! empty( $attrs['items'] ) && is_array( $attrs['items'] ) && is_singular() ) {
 		$entries = array();
+
+		/**
+		 * Filter the HTML tags and attributes kept in schema answers (see wp_kses()).
+		 *
+		 * @param array $allowed_html Allowed HTML, in wp_kses() format.
+		 */
+		$allowed_html = apply_filters(
+			'clear_faq_block_schema_allowed_html',
+			array( 'a' => array( 'href' => true ), 'br' => array(), 'strong' => array(), 'em' => array(), 'b' => array(), 'i' => array() )
+		);
 		foreach ( $attrs['items'] as $item ) {
 			$question = isset( $item['question'] ) ? trim( wp_strip_all_tags( $item['question'] ) ) : '';
-			$answer   = isset( $item['answer'] ) ? trim( wp_kses( $item['answer'], array( 'a' => array( 'href' => true ), 'br' => array(), 'strong' => array(), 'em' => array(), 'b' => array(), 'i' => array() ) ) ) : '';
+			$answer   = isset( $item['answer'] ) ? trim( wp_kses( $item['answer'], $allowed_html ) ) : '';
 			if ( '' === $question || '' === $answer ) {
 				continue;
 			}

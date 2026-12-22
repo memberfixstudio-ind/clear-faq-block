@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add a `clear_faq_block_schema_allowed_html` filter so developers can choose which HTML tags are kept in the FAQ schema answers.
 - Print every answer, including the ones that are closed on screen, and hide the plus/minus icon, so a printed or saved-as-PDF FAQ is complete.
 - Give the design picker in the block settings an accessible name, so screen readers announce "Design" when they reach the Cards / Lines / Minimal options.
 - Keep the plus/minus icon visible in Windows High Contrast (forced colours) mode, where background colours are overridden and the icon used to disappear.

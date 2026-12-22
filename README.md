@@ -51,6 +51,15 @@ add_filter( 'clear_faq_block_schema', function ( $schema ) {
 } );
 ```
 
+Answers in the schema keep only links, line breaks and bold/italic. To allow more tags, filter the `wp_kses()` list:
+
+```php
+add_filter( 'clear_faq_block_schema_allowed_html', function ( $allowed ) {
+	$allowed['p'] = array();
+	return $allowed;
+} );
+```
+
 ## License
 
 GPL-2.0-or-later. Built by [Rohan Salave](https://www.linkedin.com/in/rohan-salave-362475189/).
